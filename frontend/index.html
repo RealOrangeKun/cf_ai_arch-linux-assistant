@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Archie - Arch Linux Assistant</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐧</text></svg>">
+</head>
+<body>
+  <div class="app">
+    <!-- Header -->
+    <header class="header">
+      <div class="header-left">
+        <svg class="arch-logo" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+          <path d="M50 5 C45 20, 35 40, 20 80 C30 70, 40 65, 50 60 C60 65, 70 70, 80 80 C65 40, 55 20, 50 5 Z" fill="currentColor"/>
+        </svg>
+        <h1>Archie</h1>
+      </div>
+      <div class="header-right">
+        <button class="btn-icon" id="new-chat-btn" title="New Chat">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 5v14M5 12h14"/>
+          </svg>
+        </button>
+        <button class="btn-icon" id="theme-toggle" title="Toggle Theme">
+          <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5"/>
+            <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+          </svg>
+          <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Chat Container -->
+    <main class="chat-container" id="chat-container">
+      <div class="welcome-message" id="welcome-message">
+        <svg class="arch-logo-large" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+          <path d="M50 5 C45 20, 35 40, 20 80 C30 70, 40 65, 50 60 C60 65, 70 70, 80 80 C65 40, 55 20, 50 5 Z" fill="currentColor"/>
+        </svg>
+        <h2>Hi, I'm Archie! 👋</h2>
+        <p>Your friendly Arch Linux assistant. Ask me anything about installation, configuration, troubleshooting, and more.</p>
+        <div class="suggestions">
+          <button class="suggestion" data-message="How do I install yay AUR helper?">Install yay</button>
+          <button class="suggestion" data-message="How do I update my Arch Linux system?">Update system</button>
+          <button class="suggestion" data-message="How do I fix pacman database lock error?">Fix pacman lock</button>
+          <button class="suggestion" data-message="How do I configure Hyprland?">Configure Hyprland</button>
+        </div>
+      </div>
+      <div class="messages" id="messages"></div>
+    </main>
+
+    <!-- Input Area -->
+    <footer class="input-area">
+      <form id="chat-form" class="input-form">
+        <div class="input-wrapper">
+          <textarea 
+            id="message-input" 
+            placeholder="Ask about Arch Linux..." 
+            rows="1"
+            autofocus
+          ></textarea>
+          <button type="submit" id="send-btn" class="send-btn" disabled>
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/>
+            </svg>
+          </button>
+        </div>
+        <p class="disclaimer">Arch Linux Assistant can make mistakes. Verify important information.</p>
+      </form>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
